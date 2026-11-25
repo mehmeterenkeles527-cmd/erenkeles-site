@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eren Keleş</title>
+<meta name="description" content="Eren Keleş, computer programming student in Istanbul. Web interfaces, games and algorithms.">
+<link rel="canonical" href="https://erenkeles.com/">
+<meta property="og:title" content="Eren Keleş">
+<meta property="og:description" content="Computer programming student in Istanbul. Web interfaces, games and algorithms.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://erenkeles.com/">
+<meta property="og:image" content="https://erenkeles.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0e13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0e13'/%3E%3Cpath d='M8 10l7 6-7 6' fill='none' stroke='%23ffb347' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 23h8' stroke='%23ffb347' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/martian-mono-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martian-mono-latin-ext-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Eren Keleş","url":"https://erenkeles.com/","jobTitle":"Computer programming student","homeLocation":{"@type":"Place","name":"Istanbul"},"affiliation":{"@type":"CollegeOrUniversity","name":"Acıbadem University"},"sameAs":["https://www.linkedin.com/in/mehmet-eren-kele%C5%9F-71175a410"]}</script>
+<style>
+@font-face{font-family:"Martian Mono";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/martian-mono-latin-ext-600.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Martian Mono";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/martian-mono-latin-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Martian Mono";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/martian-mono-latin-ext-700.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Martian Mono";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/martian-mono-latin-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Martian Mono";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/martian-mono-latin-ext-800.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Martian Mono";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/martian-mono-latin-800.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ibm-plex-mono-latin-ext-400.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ibm-plex-mono-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/ibm-plex-mono-latin-ext-500.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/ibm-plex-mono-latin-500.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/ibm-plex-mono-latin-ext-600.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/ibm-plex-mono-latin-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ibm-plex-sans-latin-ext-400.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ibm-plex-sans-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Layout idea: one dark editor window. Hero = name + live sorting canvas; every section reads like a file; one amber accent. */
+:root{
+  --bg:#0c0e13;
+  --panel:#12151c;
+  --line:#232938;
+  --text:#dde3ee;
+  --dim:#8691a8;
+  --accent:#ffb347;
+  --accent-ink:#1a1204;
+  --display:"Martian Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px;scrollbar-color:var(--line) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 16px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:600 14px var(--mono);text-decoration:none}
+.skip:focus{top:12px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.prompt{font:600 13px var(--display);text-decoration:none;letter-spacing:-.02em}
+.prompt .u{color:var(--accent)}
+.dim{color:var(--dim)}
+.nav{display:none;gap:22px;font:500 13px var(--mono)}
+.nav a{color:var(--dim);text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}
+.nav a:hover{color:var(--text)}
+.nav a.on{color:var(--text);border-bottom-color:var(--accent)}
+@media(min-width:760px){.nav{display:flex}}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{font:600 12px var(--mono);background:transparent;color:var(--dim);border:0;padding:0 14px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* hero */
+.hero{padding-top:56px;padding-bottom:24px}
+.cmd{font:500 14px var(--mono);color:var(--dim)}
+.cmd .ps{color:var(--accent)}
+.typed{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:6ch;animation:type .7s steps(6) both}
+@keyframes type{from{width:0}}
+h1{font:800 clamp(2rem,9.4vw,4.8rem)/1.05 var(--display);letter-spacing:-.04em;margin:14px 0 18px;white-space:nowrap}
+.caret{display:inline-block;width:.42em;height:.8em;margin-left:.14em;background:var(--accent);vertical-align:-.04em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{font-size:clamp(1.05rem,2.6vw,1.25rem);max-width:60ch;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);font:600 14px var(--mono);text-decoration:none;color:var(--text);background:var(--panel);cursor:pointer;white-space:nowrap;transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.is-disabled{color:var(--dim);border-style:dashed;cursor:default}
+.btn.is-disabled:hover{transform:none;border-color:var(--line)}
+
+.viz{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.viz canvas{display:block;width:100%;height:180px}
+@media(min-width:760px){.viz canvas{height:230px}}
+.viz figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-top:1px solid var(--line);font:500 12px var(--mono);color:var(--dim)}
+.viz .name{color:var(--accent);margin-right:10px}
+.viz button{font:500 12px var(--mono);background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:0 14px;min-height:40px;cursor:pointer}
+.viz button:hover{border-color:var(--accent)}
+
+/* sections */
+section{padding-top:64px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+h2{font:700 clamp(1.3rem,4vw,1.8rem)/1.2 var(--display);letter-spacing:-.035em;margin:0}
+.file{font:500 12px var(--mono);color:var(--dim);text-align:right}
+.prose p{margin:0 0 1em;max-width:62ch}
+.lead{margin:0 0 20px;max-width:62ch}
+
+.groups{display:grid;gap:26px;grid-template-columns:1fr}
+@media(min-width:700px){.groups{grid-template-columns:1fr 1fr}}
+.glabel{font:500 12px var(--mono);color:var(--dim);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 13px var(--mono);padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.chip.soft{border-style:dashed;background:transparent}
+
+.cards{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.cards{grid-template-columns:1.5fr 1fr 1fr}}
+.card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card h3{font:700 15px var(--display);letter-spacing:-.03em;margin:0;overflow-wrap:anywhere}
+.card p{margin:0;color:var(--dim);font-size:15px}
+.card.empty{border-style:dashed;background:transparent}
+.card.empty:hover{transform:none;border-color:var(--line)}
+.card.empty h3{color:var(--dim)}
+.pill{align-self:flex-start;font:600 11px var(--mono);padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:auto;padding-top:6px;font:500 12px var(--mono);color:var(--dim)}
+
+.log{margin-left:6px;padding-left:26px;border-left:1px solid var(--line)}
+.entry{position:relative}
+.entry::before{content:"";position:absolute;left:-32px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.entry .when{font:500 12px var(--mono);color:var(--accent)}
+.entry h3{font:700 clamp(1.05rem,3vw,1.25rem)/1.3 var(--display);letter-spacing:-.03em;margin:4px 0}
+.entry p{margin:0 0 4px;color:var(--dim);font-size:15px}
+
+.term{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.term-head{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--dim)}
+.term-head i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.term-head span{margin-left:8px}
+.term-out{height:260px;overflow:auto;padding:14px;font:400 13.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.term-out .echo{color:var(--accent)}
+.term-out .err{color:var(--dim)}
+.term-in{display:flex;align-items:center;gap:8px;padding:0 14px;border-top:1px solid var(--line)}
+.term-in:focus-within{border-top-color:var(--accent)}
+.term-in label{font:600 14px var(--mono);color:var(--accent)}
+.term-in input{flex:1;min-width:0;min-height:50px;background:transparent;border:0;outline:0;color:var(--text);caret-color:var(--accent);font:500 16px var(--mono)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.quick button{font:500 13px var(--mono);background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer}
+.quick button:hover{border-color:var(--accent);color:var(--accent)}
+
+.rows{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:6px 18px;font:500 14px var(--mono)}
+.row + .row{border-top:1px solid var(--line)}
+.row .k{color:var(--dim)}
+.row a{display:inline-flex;align-items:center;gap:8px;min-height:48px;text-decoration:none;overflow-wrap:anywhere}
+.row a::after{content:"";flex:none;width:12px;height:12px;background:var(--dim);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l6-6M4 3h5v5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l6-6M4 3h5v5'/%3E%3C/svg%3E") center/contain no-repeat}
+.row a:hover{color:var(--accent)}
+.row a:hover::after{background:var(--accent)}
+
+footer{padding:56px 0 40px;margin-top:24px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:500 12px var(--mono);color:var(--dim);}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%;border-top:1px solid var(--line);padding-top:20px}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#about" data-i18n="skip">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="prompt" href="#top"><span class="u">eren</span>@keles<span class="dim">:~$</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about" data-i18n="nav_about">about</a>
+      <a href="#skills" data-i18n="nav_skills">skills</a>
+      <a href="#projects" data-i18n="nav_projects">projects</a>
+      <a href="#education" data-i18n="nav_education">education</a>
+      <a href="#contact" data-i18n="nav_contact">contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero wrap" id="top">
+  <div class="cmd" aria-hidden="true"><span class="ps">$</span> <span class="typed">whoami</span></div>
+  <h1>Eren Keleş<span class="caret" aria-hidden="true"></span></h1>
+  <p class="lede" data-i18n="lede">Computer programming student in Istanbul. I love writing code, from web pages and games to algorithms.</p>
+  <div class="cta">
+    <a class="btn primary" href="#projects" data-i18n="btn_projects">See projects</a>
+    <a class="btn is-disabled" id="cvBtn" aria-disabled="true">CV coming soon</a>
+  </div>
+  <figure class="viz">
+    <canvas id="viz" role="img" aria-label="Bars sorting themselves with a sorting algorithm"></canvas>
+    <figcaption>
+      <span><span class="name" id="vizName">quick_sort()</span><span id="vizCount"></span></span>
+      <button type="button" id="vizNext" data-i18n="viz_shuffle">shuffle</button>
+    </figcaption>
+  </figure>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="sh"><h2 data-i18n="about_h">About</h2><span class="file">about.md</span></div>
+    <div class="prose">
+      <p data-i18n="about_p1">I'm a second-year Computer Programming student at Acıbadem University in Istanbul, graduating in 2027.</p>
+      <p data-i18n="about_p2">I love writing code, whether it's a web interface, a game or an algorithm.</p>
+      <p data-i18n="about_p3">I'm at the start of my career and I learn by building. This site is where my projects will go.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sh"><h2 data-i18n="skills_h">Skills</h2><span class="file">skills.json</span></div>
+    <div class="groups">
+      <div>
+        <div class="glabel" data-i18n="skills_class">Learned in class</div>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">C</span><span class="chip">C#</span><span class="chip">Java</span><span class="chip">HTML</span><span class="chip">SQL</span>
+        </div>
+      </div>
+      <div>
+        <div class="glabel" data-i18n="skills_enjoy">What I enjoy</div>
+        <div class="chips">
+          <span class="chip soft" data-i18n="c1">Web interfaces</span><span class="chip soft" data-i18n="c2">Game development</span><span class="chip soft" data-i18n="c3">Algorithms and data structures</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sh"><h2 data-i18n="projects_h">Projects</h2><span class="file">projects/</span></div>
+    <div class="cards">
+      <article class="card">
+        <span class="pill" data-i18n="p1_s">live</span>
+        <h3>this-portfolio</h3>
+        <p data-i18n="p1_d">The site you're on. Terminal-themed, bilingual, with a live sorting visualizer. No frameworks.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      </article>
+      <article class="card empty">
+        <h3>project_02</h3>
+        <p data-i18n="p_empty">Coming soon</p>
+      </article>
+      <article class="card empty">
+        <h3>project_03</h3>
+        <p data-i18n="p_empty">Coming soon</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sh"><h2 data-i18n="edu_h">Education</h2><span class="file">education.log</span></div>
+    <div class="log">
+      <div class="entry">
+        <div class="when">2025-2027</div>
+        <h3 data-i18n="edu_school">Acıbadem University</h3>
+        <p data-i18n="edu_prog">Computer Programming, 2nd year</p>
+        <p data-i18n="edu_meta">Istanbul, expected graduation 2027</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="terminal">
+    <div class="sh"><h2 data-i18n="term_h">Terminal</h2><span class="file" data-i18n="term_hint">type a command, or tap one</span></div>
+    <div class="term">
+      <div class="term-head"><i></i><i></i><i></i><span>eren@keles:~</span></div>
+      <div class="term-out" id="termOut" role="log" aria-live="polite" tabindex="0"></div>
+      <form class="term-in" id="termForm" autocomplete="off">
+        <label for="cmd">$</label>
+        <input id="cmd" name="cmd" type="text" maxlength="80" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="send" aria-label="Terminal command">
+      </form>
+      <div class="quick" id="quick">
+        <button type="button" data-run="help">help</button>
+        <button type="button" data-run="whoami">whoami</button>
+        <button type="button" data-run="skills">skills</button>
+        <button type="button" data-run="education">education</button>
+        <button type="button" data-run="contact">contact</button>
+        <button type="button" data-run="sudo hire eren">sudo hire eren</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sh"><h2 data-i18n="contact_h">Contact</h2><span class="file">contact.txt</span></div>
+    <p class="lead" data-i18n="contact_p">Questions, ideas, or just want to say hi.</p>
+    <div class="rows" id="rows"><div class="row"><span class="k">email</span><a href="mailto:eren@erenkeles.com">eren@erenkeles.com</a></div><div class="row"><span class="k">linkedin</span><a href="https://www.linkedin.com/in/mehmet-eren-kele%C5%9F-71175a410" target="_blank" rel="noopener">View profile</a></div></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><div class="in">
+    <span>&copy; 2026 Eren Keleş</span>
+    <span data-i18n="foot_loc">Istanbul, Türkiye</span>
+  </div></div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ===== Edit these when you have the details. Empty values are hidden on the page. ===== */
+var CONFIG = {
+  email: "eren@erenkeles.com",   // your address on the domain
+  github: "",                      // your GitHub username, e.g. "erenkeles"
+  linkedin: "mehmet-eren-kele%C5%9F-71175a410",   // the part after linkedin.com/in/
+  cvUrl: ""                        // e.g. "/cv.pdf" after you add the file
+};
+
+var T = {
+  en: {
+    ui: {
+      skip:"Skip to content",
+      nav_about:"about", nav_skills:"skills", nav_projects:"projects", nav_education:"education", nav_contact:"contact",
+      lede:"Computer programming student in Istanbul. I love writing code, from web pages and games to algorithms.",
+      btn_projects:"See projects", cv_btn:"Download CV", cv_soon:"CV coming soon",
+      viz_comps:"comparisons", viz_shuffle:"shuffle",
+      about_h:"About",
+      about_p1:"I'm a second-year Computer Programming student at Acıbadem University in Istanbul, graduating in 2027.",
+      about_p2:"I love writing code, whether it's a web interface, a game or an algorithm.",
+      about_p3:"I'm at the start of my career and I learn by building. This site is where my projects will go.",
+      skills_h:"Skills", skills_class:"Learned in class", skills_enjoy:"What I enjoy",
+      c1:"Web interfaces", c2:"Game development", c3:"Algorithms and data structures",
+      projects_h:"Projects",
+      p1_s:"live", p1_d:"The site you're on. Terminal-themed, bilingual, with a live sorting visualizer. No frameworks.",
+      p_empty:"Coming soon",
+      edu_h:"Education", edu_school:"Acıbadem University", edu_prog:"Computer Programming, 2nd year",
+      edu_meta:"Istanbul, expected graduation 2027",
+      term_h:"Terminal", term_hint:"type a command, or tap one",
+      contact_h:"Contact", contact_p:"Questions, ideas, or just want to say hi.", li_label:"View profile",
+      foot_loc:"Istanbul, Türkiye"
+    },
+    term: {
+      help:["Commands:","  whoami       who I am","  about        short intro","  skills       what I know","  education    school","  projects     what I've built","  contact      links and email","  cv           resume status","  ls           list files","  sort         reshuffle the bars","  lang en|tr   switch language","  clear        clear the screen"],
+      whoami:["Eren Keleş","Computer programming student, Istanbul"],
+      about:["I'm a second-year Computer Programming student at Acıbadem University in Istanbul.","I graduate in 2027. I love writing code: web interfaces, games and algorithms."],
+      skills:["from class","  Python, C, C#, Java, HTML, SQL","what I enjoy","  web interfaces, game development, algorithms"],
+      education:["Acıbadem University","  Computer Programming, 2nd year","  2025-2027, Istanbul"],
+      projects:["[live]  this-portfolio","[soon]  project_02","[soon]  project_03"],
+      ls:["about.md  skills.json  projects/  education.log  contact.txt  cv.pdf"],
+      cv:"cv.pdf: coming soon",
+      sudo:"sudo: permission denied. Try `contact` instead.",
+      sort:"shuffling...",
+      langset:"language set to English", langusage:"usage: lang en | lang tr",
+      nf:"command not found: ", nfhint:"Type `help` to see the commands.",
+      welcome:"Type `help`, or tap a command below."
+    }
+  },
+  tr: {
+    ui: {
+      skip:"İçeriğe geç",
+      nav_about:"hakkımda", nav_skills:"yetenekler", nav_projects:"projeler", nav_education:"eğitim", nav_contact:"iletişim",
+      lede:"İstanbul'da bilgisayar programcılığı öğrencisiyim. Web sayfalarından oyunlara ve algoritmalara kadar kod yazmayı seviyorum.",
+      btn_projects:"Projelere bak", cv_btn:"CV indir", cv_soon:"CV yakında",
+      viz_comps:"karşılaştırma", viz_shuffle:"karıştır",
+      about_h:"Hakkımda",
+      about_p1:"İstanbul'da Acıbadem Üniversitesi Bilgisayar Programcılığı ikinci sınıf öğrencisiyim, 2027'de mezun olacağım.",
+      about_p2:"Kod yazmayı seviyorum. Bir web arayüzü, bir oyun ya da bir algoritma olsun fark etmez.",
+      about_p3:"Kariyerimin başındayım ve yaparak öğreniyorum. Projelerim bu sitede toplanacak.",
+      skills_h:"Yetenekler", skills_class:"Derste gördüklerim", skills_enjoy:"Sevdiklerim",
+      c1:"Web arayüzleri", c2:"Oyun geliştirme", c3:"Algoritmalar ve veri yapıları",
+      projects_h:"Projeler",
+      p1_s:"yayında", p1_d:"Şu an baktığın site. Terminal temalı, iki dilli, canlı bir sıralama görselleştiricisi var. Framework yok.",
+      p_empty:"Yakında",
+      edu_h:"Eğitim", edu_school:"Acıbadem Üniversitesi", edu_prog:"Bilgisayar Programcılığı, 2. sınıf",
+      edu_meta:"İstanbul, tahmini mezuniyet 2027",
+      term_h:"Terminal", term_hint:"bir komut yaz ya da dokun",
+      contact_h:"İletişim", contact_p:"Soru, fikir ya da sadece merhaba demek için.", li_label:"Profili aç",
+      foot_loc:"İstanbul, Türkiye"
+    },
+    term: {
+      help:["Komutlar:","  whoami       ben kimim","  about        kısa tanıtım","  skills       bildiklerim","  education    okul","  projects     yaptıklarım","  contact      linkler ve e-posta","  cv           özgeçmiş durumu","  ls           dosyaları listele","  sort         çubukları karıştır","  lang en|tr   dili değiştir","  clear        ekranı temizle"],
+      whoami:["Eren Keleş","Bilgisayar programcılığı öğrencisi, İstanbul"],
+      about:["İstanbul'da Acıbadem Üniversitesi Bilgisayar Programcılığı ikinci sınıf öğrencisiyim.","2027'de mezun olacağım. Kod yazmayı seviyorum: web arayüzleri, oyunlar ve algoritmalar."],
+      skills:["derste gördüklerim","  Python, C, C#, Java, HTML, SQL","sevdiklerim","  web arayüzleri, oyun geliştirme, algoritmalar"],
+      education:["Acıbadem Üniversitesi","  Bilgisayar Programcılığı, 2. sınıf","  2025-2027, İstanbul"],
+      projects:["[yayında]  this-portfolio","[yakında]  project_02","[yakında]  project_03"],
+      ls:["about.md  skills.json  projects/  education.log  contact.txt  cv.pdf"],
+      cv:"cv.pdf: yakında",
+      sudo:"sudo: izin reddedildi. Onun yerine `contact` dene.",
+      sort:"karıştırılıyor...",
+      langset:"dil Türkçe olarak ayarlandı", langusage:"kullanım: lang en | lang tr",
+      nf:"komut bulunamadı: ", nfhint:"Komutlar için `help` yaz.",
+      welcome:"`help` yaz ya da aşağıdan bir komuta dokun."
+    }
+  }
+};
+
+var lang = "en";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- language ---------- */
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  var nodes = document.querySelectorAll("[data-i18n]");
+  for(var i=0;i<nodes.length;i++){ nodes[i].textContent = T[l].ui[nodes[i].getAttribute("data-i18n")]; }
+  var bs = document.querySelectorAll(".lang button");
+  for(var j=0;j<bs.length;j++){ bs[j].setAttribute("aria-pressed", String(bs[j].getAttribute("data-lang")===l)); }
+  renderCV(); renderContact(); renderTerm(true); vizLabels(true);
+  try{ localStorage.setItem("lang", l); }catch(e){}
+}
+
+function renderCV(){
+  var b = $("cvBtn");
+  if(CONFIG.cvUrl){
+    b.textContent = T[lang].ui.cv_btn;
+    b.setAttribute("href", CONFIG.cvUrl);
+    b.setAttribute("download", "");
+    b.classList.remove("is-disabled");
+    b.removeAttribute("aria-disabled");
+  } else {
+    b.textContent = T[lang].ui.cv_soon;
+    b.removeAttribute("href");
+    b.removeAttribute("download");
+    b.classList.add("is-disabled");
+    b.setAttribute("aria-disabled","true");
+  }
+}
+
+function contactItems(){
+  var li = "";
+  try{ li = CONFIG.linkedin ? decodeURIComponent(CONFIG.linkedin) : ""; }catch(e){ li = CONFIG.linkedin; }
+  var all = [
+    {k:"email", text:CONFIG.email, href:CONFIG.email ? "mailto:"+CONFIG.email : ""},
+    {k:"github", text:CONFIG.github ? "github.com/"+CONFIG.github : "", href:CONFIG.github ? "https://github.com/"+CONFIG.github : ""},
+    {k:"linkedin", text:li ? "linkedin.com/in/"+li : "", label:T[lang].ui.li_label, href:CONFIG.linkedin ? "https://www.linkedin.com/in/"+CONFIG.linkedin : ""}
+  ];
+  return all.filter(function(it){ return it.href; });
+}
+
+function renderContact(){
+  var box = $("rows"); box.textContent = "";
+  contactItems().forEach(function(it){
+    var row = document.createElement("div"); row.className = "row";
+    var k = document.createElement("span"); k.className = "k"; k.textContent = it.k;
+    var a = document.createElement("a");
+    a.href = it.href; a.textContent = it.label || it.text;
+    if(it.k !== "email"){ a.target = "_blank"; a.rel = "noopener"; }
+    row.appendChild(k); row.appendChild(a);
+    box.appendChild(row);
+  });
+}
+
+/* ---------- terminal ----------
+   Every line is stored as a small entry and drawn again when the language changes,
+   so lines already printed switch language too. Commands themselves stay in English. */
+var out = $("termOut"), form = $("termForm"), input = $("cmd");
+var hist = [], hi = 0, entries = [];
+var CMDS = ["help","whoami","about","skills","education","projects","contact","cv","ls","sort","lang","clear","cat","sudo"];
+
+function contactLines(){
+  return contactItems().map(function(it){
+    return (it.k + "          ").slice(0,11) + it.text;
+  });
+}
+
+function entryLines(e){
+  var tt = T[lang].term;
+  switch(e.k){
+    case "echo":    return {t:["$ " + e.v], c:"echo"};
+    case "static":  return {t:tt[e.v]};
+    case "contact": return {t:contactLines()};
+    case "cv":      return {t:[CONFIG.cvUrl ? CONFIG.cvUrl : tt.cv]};
+    case "nf":      return {t:[tt.nf + e.v, tt.nfhint], c:"err"};
+    default:        return {t:[tt[e.v]]};
+  }
+}
+
+function renderTerm(quiet){
+  if(quiet) out.setAttribute("aria-live","off");
+  out.textContent = "";
+  entries.forEach(function(e){
+    var r = entryLines(e);
+    r.t.forEach(function(s){
+      var d = document.createElement("div");
+      if(r.c) d.className = r.c;
+      d.textContent = s === "" ? " " : s;
+      out.appendChild(d);
+    });
+  });
+  out.scrollTop = out.scrollHeight;
+  if(quiet) setTimeout(function(){ out.setAttribute("aria-live","polite"); }, 100);
+}
+function add(e){
+  entries.push(e);
+  if(entries.length > 200) entries.splice(0, entries.length - 200);
+  renderTerm(false);
+}
+
+var ALIAS = {"about.md":"about","skills.json":"skills","education.log":"education","contact.txt":"contact","cv.pdf":"cv","projects/":"projects"};
+var STATIC = ["help","whoami","about","skills","education","projects","ls"];
+
+function run(raw){
+  var line = raw.trim();
+  if(!line) return;
+  add({k:"echo", v:line});
+  hist.push(line); hi = hist.length;
+  var parts = line.split(/\s+/);
+  var first = parts[0];
+  var cmd = first.toLowerCase();
+  var args = parts.slice(1);
+  if(cmd === "cat" && args[0]) cmd = args[0].toLowerCase();
+  if(ALIAS[cmd]) cmd = ALIAS[cmd];
+  if(cmd === "clear"){ entries = []; renderTerm(false); return; }
+  if(cmd === "lang"){
+    var l = (args[0] || "").toLowerCase();
+    if(l === "en" || l === "tr"){ entries.push({k:"msg", v:"langset"}); setLang(l); }
+    else add({k:"msg", v:"langusage"});
+    return;
+  }
+  if(cmd === "sort"){ add({k:"msg", v:"sort"}); vizNext(); return; }
+  if(cmd === "contact"){ add({k:"contact"}); return; }
+  if(cmd === "cv"){ add({k:"cv"}); return; }
+  if(cmd === "sudo"){ add({k:"msg", v:"sudo"}); return; }
+  if(STATIC.indexOf(cmd) !== -1){ add({k:"static", v:cmd}); return; }
+  add({k:"nf", v:first});
+}
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  run(input.value);
+  input.value = "";
+});
+input.addEventListener("keydown", function(e){
+  if(e.key === "ArrowUp"){ e.preventDefault(); if(hi > 0){ hi--; input.value = hist[hi]; } }
+  else if(e.key === "ArrowDown"){ e.preventDefault(); if(hi < hist.length - 1){ hi++; input.value = hist[hi]; } else { hi = hist.length; input.value = ""; } }
+  else if(e.key === "Tab"){
+    var v = input.value.toLowerCase();
+    if(v && v.indexOf(" ") === -1){
+      var m = CMDS.filter(function(c){ return c.indexOf(v) === 0; });
+      if(m.length === 1){ e.preventDefault(); input.value = m[0] + (["lang","cat","sudo"].indexOf(m[0]) !== -1 ? " " : ""); }
+    }
+  }
+});
+$("quick").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-run]");
+  if(b) run(b.getAttribute("data-run"));
+});
+document.querySelector(".lang").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-lang]");
+  if(b) setLang(b.getAttribute("data-lang"));
+});
+
+/* ---------- sorting visualizer ----------
+   Steps run on a clock, not per frame, so the speed is the same on 60 and 120 Hz screens. */
+var cv = $("viz"), ctx = cv.getContext("2d");
+var cs = getComputedStyle(document.documentElement);
+var ACC = cs.getPropertyValue("--accent").trim(), DIM = cs.getPropertyValue("--dim").trim();
+var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var N = 36, arr = [], gen = null, comps = 0, active = [-1,-1], phase = "run", holdMs = 0, W = 0, H = 0;
+var visible = true, running = false, lastT = 0, acc = 0;
+
+function* insertion(a){
+  for(var i=1;i<a.length;i++){
+    var j = i;
+    while(j>0){
+      comps++; yield [j-1,j];
+      if(a[j-1] > a[j]){ var t=a[j-1]; a[j-1]=a[j]; a[j]=t; yield [j-1,j]; j--; } else break;
+    }
+  }
+}
+function* quick(a, lo, hi){
+  if(lo === undefined){ lo = 0; hi = a.length - 1; }
+  if(lo >= hi) return;
+  var p = a[hi], i = lo;
+  for(var j=lo;j<hi;j++){
+    comps++; yield [j,hi];
+    if(a[j] < p){ var t=a[i]; a[i]=a[j]; a[j]=t; yield [i,j]; i++; }
+  }
+  var u=a[i]; a[i]=a[hi]; a[hi]=u; yield [i,hi];
+  yield* quick(a, lo, i-1);
+  yield* quick(a, i+1, hi);
+}
+function* bubble(a){
+  for(var i=0;i<a.length;i++){
+    for(var j=0;j<a.length-1-i;j++){
+      comps++; yield [j,j+1];
+      if(a[j] > a[j+1]){ var t=a[j]; a[j]=a[j+1]; a[j+1]=t; yield [j,j+1]; }
+    }
+  }
+}
+/* name, generator, steps per second */
+var algos = [["insertion_sort",insertion,200],["quick_sort",quick,75],["bubble_sort",bubble,300]];
+var ai = 1;
+
+function shuffle(){
+  arr = []; for(var i=1;i<=N;i++) arr.push(i);
+  for(var k=N-1;k>0;k--){ var r=Math.floor(Math.random()*(k+1)), t=arr[k]; arr[k]=arr[r]; arr[r]=t; }
+}
+function start(){
+  shuffle(); comps = 0; active = [-1,-1]; phase = "run"; acc = 0;
+  gen = algos[ai][1](arr);
+  if(reduce){ while(!gen.next().done){} phase = "hold"; }
+  vizLabels(true);
+}
+function fit(){
+  var r = cv.getBoundingClientRect();
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = r.width; H = r.height;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  draw();
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  var pad = 14, gap = 3, bw = (W - pad*2 - gap*(N-1)) / N, maxH = H - pad*2;
+  for(var i=0;i<N;i++){
+    var h = Math.max(4, (arr[i]/N) * maxH), x = pad + i*(bw+gap), y = H - pad - h;
+    var on = phase === "hold" || i === active[0] || i === active[1];
+    ctx.globalAlpha = on ? 1 : 0.38;
+    ctx.fillStyle = on ? ACC : DIM;
+    ctx.fillRect(x, y, bw, h);
+  }
+  ctx.globalAlpha = 1;
+}
+var lastName = "", lastCount = -1, lastLang = "";
+function vizLabels(force){
+  var n = algos[ai][0] + "()";
+  if(force || n !== lastName){ $("vizName").textContent = n; lastName = n; }
+  if(force || comps !== lastCount || lang !== lastLang){
+    $("vizCount").textContent = comps + " " + T[lang].ui.viz_comps;
+    lastCount = comps; lastLang = lang;
+  }
+}
+function tick(t){
+  if(!visible){ running = false; return; }
+  if(!lastT) lastT = t;
+  var dt = Math.min(t - lastT, 100); lastT = t;
+  if(phase === "run"){
+    acc += dt / 1000 * algos[ai][2];
+    var n = Math.floor(acc); acc -= n;
+    for(var k=0;k<n;k++){
+      var r = gen.next();
+      if(r.done){ phase = "hold"; holdMs = 1700; active = [-1,-1]; break; }
+      active = r.value;
+    }
+  } else {
+    holdMs -= dt;
+    if(holdMs <= 0){ ai = (ai+1) % algos.length; start(); }
+  }
+  draw(); vizLabels(false);
+  requestAnimationFrame(tick);
+}
+function kick(){ if(!reduce && !running && visible){ running = true; lastT = 0; requestAnimationFrame(tick); } }
+function vizNext(){
+  ai = (ai+1) % algos.length; start();
+  if(reduce) draw();
+}
+$("vizNext").addEventListener("click", vizNext);
+window.addEventListener("resize", fit);
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(es){ visible = es[0].isIntersecting; kick(); }).observe(cv);
+
+  /* highlight the current section in the top nav */
+  var links = {};
+  document.querySelectorAll(".nav a").forEach(function(a){ links[a.getAttribute("href").slice(1)] = a; });
+  var spy = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      Object.keys(links).forEach(function(k){ links[k].classList.remove("on"); links[k].removeAttribute("aria-current"); });
+      var a = links[e.target.id];
+      if(a){ a.classList.add("on"); a.setAttribute("aria-current","true"); }
+    });
+  }, {rootMargin:"-40% 0px -55% 0px"});
+  document.querySelectorAll("main section").forEach(function(s){ spy.observe(s); });
+}
+
+/* ---------- boot ---------- */
+var saved = "";
+try{ saved = localStorage.getItem("lang") || ""; }catch(e){}
+var startLang = location.hash === "#tr" ? "tr" : (saved === "tr" ? "tr" : "en");
+entries.push({k:"msg", v:"welcome"});
+setLang(startLang);
+start(); fit(); kick();
+})();
+</script>
+</body>
+</html>
