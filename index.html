@@ -52,13 +52,13 @@
   color-scheme: dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px;scrollbar-color:var(--line) var(--bg)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:12px;scrollbar-color:var(--line) var(--bg)}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 ::selection{background:var(--accent);color:var(--accent-ink)}
 a{color:inherit}
 button{font-family:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 16px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:600 14px var(--mono);text-decoration:none}
 .skip:focus{top:12px}
 
@@ -83,10 +83,10 @@ button{font-family:inherit}
 .cmd .ps{color:var(--accent)}
 .typed{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:6ch;animation:type .7s steps(6) both}
 @keyframes type{from{width:0}}
-h1{font:800 clamp(2rem,9.4vw,4.8rem)/1.05 var(--display);letter-spacing:-.04em;margin:14px 0 18px;white-space:nowrap}
+h1{font:800 clamp(2rem,9.4vw,6rem)/1.05 var(--display);letter-spacing:-.04em;margin:14px 0 18px;white-space:nowrap}
 .caret{display:inline-block;width:.42em;height:.8em;margin-left:.14em;background:var(--accent);vertical-align:-.04em;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.lede{font-size:clamp(1.05rem,2.6vw,1.25rem);max-width:60ch;margin:0}
+.lede{font-size:clamp(1.05rem,2.6vw,1.3rem);max-width:62ch;margin:0}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 34px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);font:600 14px var(--mono);text-decoration:none;color:var(--text);background:var(--panel);cursor:pointer;white-space:nowrap;transition:transform .15s,border-color .15s}
 .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
@@ -96,7 +96,8 @@ h1{font:800 clamp(2rem,9.4vw,4.8rem)/1.05 var(--display);letter-spacing:-.04em;m
 
 .viz{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
 .viz canvas{display:block;width:100%;height:180px}
-@media(min-width:760px){.viz canvas{height:230px}}
+@media(min-width:760px){.viz canvas{height:260px}}
+@media(min-width:1100px){.viz canvas{height:300px}}
 .viz figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-top:1px solid var(--line);font:500 12px var(--mono);color:var(--dim)}
 .viz .name{color:var(--accent);margin-right:10px}
 .viz button{font:500 12px var(--mono);background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:0 14px;min-height:40px;cursor:pointer}
@@ -108,6 +109,13 @@ section{padding-top:64px}
 h2{font:700 clamp(1.3rem,4vw,1.8rem)/1.2 var(--display);letter-spacing:-.035em;margin:0}
 .file{font:500 12px var(--mono);color:var(--dim);text-align:right}
 .prose p{margin:0 0 1em;max-width:62ch}
+.about{display:grid;gap:32px;grid-template-columns:1fr}
+@media(min-width:900px){.about{grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}}
+.facts{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;font:500 13.5px/1.5 var(--mono)}
+.facts div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:13px 18px}
+.facts div+div{border-top:1px solid var(--line)}
+.facts dt{color:var(--dim)}
+.facts dd{margin:0;overflow-wrap:anywhere}
 .lead{margin:0 0 20px;max-width:62ch}
 
 .groups{display:grid;gap:26px;grid-template-columns:1fr}
@@ -119,10 +127,13 @@ h2{font:700 clamp(1.3rem,4vw,1.8rem)/1.2 var(--display);letter-spacing:-.035em;m
 
 .cards{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:760px){.cards{grid-template-columns:1.5fr 1fr 1fr}}
-.card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:transform .15s,border-color .15s}
+.card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-2px);border-color:var(--accent)}
 .card h3{font:700 15px var(--display);letter-spacing:-.03em;margin:0;overflow-wrap:anywhere}
 .card p{margin:0;color:var(--dim);font-size:15px}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(320px circle at var(--cx,50%) var(--cy,50%),color-mix(in srgb,var(--accent) 14%,transparent),transparent 65%)}
+.card:hover::before{opacity:1}
+.card.empty::before{display:none}
 .card.empty{border-style:dashed;background:transparent}
 .card.empty:hover{transform:none;border-color:var(--line)}
 .card.empty h3{color:var(--dim)}
@@ -140,7 +151,7 @@ h2{font:700 clamp(1.3rem,4vw,1.8rem)/1.2 var(--display);letter-spacing:-.035em;m
 .term-head{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--dim)}
 .term-head i{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .term-head span{margin-left:8px}
-.term-out{height:260px;overflow:auto;padding:14px;font:400 13.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.term-out{height:300px;overflow:auto;padding:14px;font:400 13.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .term-out .echo{color:var(--accent)}
 .term-out .err{color:var(--dim)}
 .term-in{display:flex;align-items:center;gap:8px;padding:0 14px;border-top:1px solid var(--line)}
@@ -151,6 +162,21 @@ h2{font:700 clamp(1.3rem,4vw,1.8rem)/1.2 var(--display);letter-spacing:-.035em;m
 .quick button{font:500 13px var(--mono);background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer}
 .quick button:hover{border-color:var(--accent);color:var(--accent)}
 
+.contact{display:grid;gap:36px}
+@media(min-width:900px){.contact{grid-template-columns:1fr 1fr;gap:56px;align-items:start}}
+.big{font:800 clamp(2rem,5.4vw,3.6rem)/1.05 var(--display);letter-spacing:-.04em;margin:0 0 18px}
+.big::after{content:".";color:var(--accent)}
+.form{display:grid;gap:16px;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.field label{display:block;margin-bottom:8px;font:500 12px var(--mono);color:var(--dim)}
+.field input,.field textarea{display:block;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);caret-color:var(--accent);font:400 16px/1.5 var(--sans);transition:border-color .15s}
+.field textarea{min-height:140px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#5d687e}
+.field input:focus,.field textarea:focus{outline:0;border-color:var(--accent)}
+.field [aria-invalid="true"]{border-color:#ff7a6b}
+.err{min-height:1.3em;margin-top:6px;font:500 12px var(--mono);color:#ff8f80}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.send .btn svg{width:16px;height:16px;margin-left:10px;flex:none}
+.note{font:500 12px var(--mono);color:var(--dim)}
 .rows{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
 .row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:6px 18px;font:500 14px var(--mono)}
 .row + .row{border-top:1px solid var(--line)}
@@ -164,6 +190,13 @@ footer{padding:56px 0 40px;margin-top:24px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:500 12px var(--mono);color:var(--dim);}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%;border-top:1px solid var(--line);padding-top:20px}
 
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px circle at var(--mx,72%) var(--my,8%),color-mix(in srgb,var(--accent) 9%,transparent),transparent 62%),radial-gradient(circle,#ffffff0d 1px,transparent 1.5px) 0 0/28px 28px}
+.prog{position:fixed;top:0;left:0;z-index:30;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.hero>*{animation:up .8s cubic-bezier(.16,1,.3,1) both}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}.hero>:nth-child(5){animation-delay:.32s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.js section.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.js section.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -172,6 +205,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;wid
 <body>
 
 <a class="skip" href="#about" data-i18n="skip">Skip to content</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
 
 <div class="topbar">
   <div class="wrap">
@@ -193,9 +227,9 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;wid
 <header class="hero wrap" id="top">
   <div class="cmd" aria-hidden="true"><span class="ps">$</span> <span class="typed">whoami</span></div>
   <h1>Eren Keleş<span class="caret" aria-hidden="true"></span></h1>
-  <p class="lede" data-i18n="lede">Computer programming student in Istanbul. I love writing code, from web pages and games to algorithms.</p>
+  <p class="lede" data-i18n="lede">Computer programming student in Istanbul. I am curious about software and work on web interfaces, games and algorithms.</p>
   <div class="cta">
-    <a class="btn primary" href="#projects" data-i18n="btn_projects">See projects</a>
+    <a class="btn primary" href="#projects" data-i18n="btn_projects">View projects</a>
     <a class="btn is-disabled" id="cvBtn" aria-disabled="true">CV coming soon</a>
   </div>
   <figure class="viz">
@@ -211,10 +245,19 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;wid
 
   <section id="about">
     <div class="sh"><h2 data-i18n="about_h">About</h2><span class="file">about.md</span></div>
-    <div class="prose">
-      <p data-i18n="about_p1">I'm a second-year Computer Programming student at Acıbadem University in Istanbul, graduating in 2027.</p>
-      <p data-i18n="about_p2">I love writing code, whether it's a web interface, a game or an algorithm.</p>
-      <p data-i18n="about_p3">I'm at the start of my career and I learn by building. This site is where my projects will go.</p>
+    <div class="about">
+      <div class="prose">
+        <p data-i18n="about_p1">I am a second-year Computer Programming student at Acıbadem University in Istanbul, graduating in 2027.</p>
+        <p data-i18n="about_p2">I am curious about how software works, and I am interested in web interfaces, games and algorithms.</p>
+        <p data-i18n="about_p3">I am at the start of my career and I learn by building. My projects will be added here as they are completed.</p>
+      </div>
+      <dl class="facts">
+        <div><dt data-i18n="f_loc">location</dt><dd data-i18n="f_loc_v">Istanbul, Türkiye</dd></div>
+        <div><dt data-i18n="f_uni">university</dt><dd data-i18n="f_uni_v">Acıbadem University</dd></div>
+        <div><dt data-i18n="f_year">year</dt><dd data-i18n="f_year_v">2nd year</dd></div>
+        <div><dt data-i18n="f_grad">graduation</dt><dd data-i18n="f_grad_v">2027</dd></div>
+        <div><dt data-i18n="f_focus">focus</dt><dd data-i18n="f_focus_v">Web, games, algorithms</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -222,13 +265,13 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;wid
     <div class="sh"><h2 data-i18n="skills_h">Skills</h2><span class="file">skills.json</span></div>
     <div class="groups">
       <div>
-        <div class="glabel" data-i18n="skills_class">Learned in class</div>
+        <div class="glabel" data-i18n="skills_class">Languages I know</div>
         <div class="chips">
           <span class="chip">Python</span><span class="chip">C</span><span class="chip">C#</span><span class="chip">Java</span><span class="chip">HTML</span><span class="chip">SQL</span>
         </div>
       </div>
       <div>
-        <div class="glabel" data-i18n="skills_enjoy">What I enjoy</div>
+        <div class="glabel" data-i18n="skills_enjoy">Areas of interest</div>
         <div class="chips">
           <span class="chip soft" data-i18n="c1">Web interfaces</span><span class="chip soft" data-i18n="c2">Game development</span><span class="chip soft" data-i18n="c3">Algorithms and data structures</span>
         </div>
@@ -242,7 +285,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;wid
       <article class="card">
         <span class="pill" data-i18n="p1_s">live</span>
         <h3>this-portfolio</h3>
-        <p data-i18n="p1_d">The site you're on. Terminal-themed, bilingual, with a live sorting visualizer. No frameworks.</p>
+        <p data-i18n="p1_d">The site you are viewing. Terminal-themed, bilingual, with a live sorting visualizer. Built without frameworks.</p>
         <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
       </article>
       <article class="card empty">
@@ -290,16 +333,26 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;wid
 
   <section id="contact">
     <div class="sh"><h2 data-i18n="contact_h">Contact</h2><span class="file">contact.txt</span></div>
-    <p class="lead" data-i18n="contact_p">Questions, ideas, or just want to say hi.</p>
-    <div class="rows" id="rows"><div class="row"><span class="k">email</span><a href="mailto:eren@erenkeles.com">eren@erenkeles.com</a></div><div class="row"><span class="k">linkedin</span><a href="https://www.linkedin.com/in/mehmet-eren-kele%C5%9F-71175a410" target="_blank" rel="noopener">View profile</a></div></div>
+    <div class="contact">
+      <div>
+        <h3 class="big" data-i18n="contact_big">Let's build something</h3>
+        <p class="lead" data-i18n="contact_p">Open to questions, ideas and collaboration. Send a message or reach me directly.</p>
+        <div class="rows" id="rows"></div>
+      </div>
+      <form class="form" id="contactForm" novalidate>
+        <div class="field"><label for="in_name" data-i18n="lbl_name">name</label><input id="in_name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Your name" data-ph="ph_name"><div class="err" id="er_name" aria-live="polite"></div></div>
+        <div class="field"><label for="in_email" data-i18n="lbl_email">email</label><input id="in_email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="you@example.com"><div class="err" id="er_email" aria-live="polite"></div></div>
+        <div class="field"><label for="in_msg" data-i18n="lbl_msg">message</label><textarea id="in_msg" name="message" maxlength="1500" placeholder="What would you like to discuss?" data-ph="ph_msg"></textarea><div class="err" id="er_msg" aria-live="polite"></div></div>
+        <div class="send"><button class="btn primary" type="submit"><span data-i18n="send_btn">Send message</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 1.5L7 9M14.5 1.5L10 14.5L7 9L1.5 6L14.5 1.5Z"/></svg></button><span class="note" id="sendNote" role="status" data-i18n="send_note">This opens a draft in your mail app.</span></div>
+      </form>
+    </div>
   </section>
 
 </main>
 
 <footer>
   <div class="wrap"><div class="in">
-    <span>&copy; 2026 Eren Keleş</span>
-    <span data-i18n="foot_loc">Istanbul, Türkiye</span>
+    <span>&copy; 2026 E.K. Technologic Solutions</span>
   </div></div>
 </footer>
 
@@ -320,32 +373,37 @@ var T = {
     ui: {
       skip:"Skip to content",
       nav_about:"about", nav_skills:"skills", nav_projects:"projects", nav_education:"education", nav_contact:"contact",
-      lede:"Computer programming student in Istanbul. I love writing code, from web pages and games to algorithms.",
-      btn_projects:"See projects", cv_btn:"Download CV", cv_soon:"CV coming soon",
+      lede:"Computer programming student in Istanbul. I am curious about software and work on web interfaces, games and algorithms.",
+      btn_projects:"View projects", cv_btn:"Download CV", cv_soon:"CV coming soon",
       viz_comps:"comparisons", viz_shuffle:"shuffle",
       about_h:"About",
-      about_p1:"I'm a second-year Computer Programming student at Acıbadem University in Istanbul, graduating in 2027.",
-      about_p2:"I love writing code, whether it's a web interface, a game or an algorithm.",
-      about_p3:"I'm at the start of my career and I learn by building. This site is where my projects will go.",
-      skills_h:"Skills", skills_class:"Learned in class", skills_enjoy:"What I enjoy",
+      about_p1:"I am a second-year Computer Programming student at Acıbadem University in Istanbul, graduating in 2027.",
+      about_p2:"I am curious about how software works, and I am interested in web interfaces, games and algorithms.",
+      about_p3:"I am at the start of my career and I learn by building. My projects will be added here as they are completed.",
+      f_loc:"location", f_loc_v:"Istanbul, Türkiye", f_uni:"university", f_uni_v:"Acıbadem University", f_year:"year", f_year_v:"2nd year", f_grad:"graduation", f_grad_v:"2027", f_focus:"focus", f_focus_v:"Web, games, algorithms",
+      skills_h:"Skills", skills_class:"Languages I know", skills_enjoy:"Areas of interest",
       c1:"Web interfaces", c2:"Game development", c3:"Algorithms and data structures",
       projects_h:"Projects",
-      p1_s:"live", p1_d:"The site you're on. Terminal-themed, bilingual, with a live sorting visualizer. No frameworks.",
+      p1_s:"live", p1_d:"The site you are viewing. Terminal-themed, bilingual, with a live sorting visualizer. Built without frameworks.",
       p_empty:"Coming soon",
       edu_h:"Education", edu_school:"Acıbadem University", edu_prog:"Computer Programming, 2nd year",
       edu_meta:"Istanbul, expected graduation 2027",
       term_h:"Terminal", term_hint:"type a command, or tap one",
-      contact_h:"Contact", contact_p:"Questions, ideas, or just want to say hi.", li_label:"View profile",
-      foot_loc:"Istanbul, Türkiye"
+      contact_h:"Contact", contact_big:"Let's build something", contact_p:"Open to questions, ideas and collaboration. Send a message or reach me directly.", li_label:"View profile",
+      lbl_name:"name", lbl_email:"email", lbl_msg:"message", ph_name:"Your name", ph_msg:"What would you like to discuss?",
+      send_btn:"Send message", send_note:"This opens a draft in your mail app.", send_open:"Opening your mail app...",
+      err_name:"Please enter your name.", err_email:"Please enter a valid email address.", err_msg:"Please write a message.",
+      mail_subject:"Message from {n}"
     },
     term: {
-      help:["Commands:","  whoami       who I am","  about        short intro","  skills       what I know","  education    school","  projects     what I've built","  contact      links and email","  cv           resume status","  ls           list files","  sort         reshuffle the bars","  lang en|tr   switch language","  clear        clear the screen"],
+      help:["Commands:","  whoami       who I am","  about        short introduction","  skills       languages and interests","  education    university","  projects     work so far","  contact      links and email","  cv           resume status","  ls           list files","  neofetch     site details","  sort         reshuffle the bars","  lang en|tr   switch language","  clear        clear the screen"],
       whoami:["Eren Keleş","Computer programming student, Istanbul"],
-      about:["I'm a second-year Computer Programming student at Acıbadem University in Istanbul.","I graduate in 2027. I love writing code: web interfaces, games and algorithms."],
-      skills:["from class","  Python, C, C#, Java, HTML, SQL","what I enjoy","  web interfaces, game development, algorithms"],
+      about:["I am a second-year Computer Programming student at Acıbadem University in Istanbul.","I graduate in 2027. I am curious about software, and I work on web interfaces, games and algorithms."],
+      skills:["languages","  Python, C, C#, Java, HTML, SQL","interests","  web interfaces, game development, algorithms"],
       education:["Acıbadem University","  Computer Programming, 2nd year","  2025-2027, Istanbul"],
       projects:["[live]  this-portfolio","[soon]  project_02","[soon]  project_03"],
       ls:["about.md  skills.json  projects/  education.log  contact.txt  cv.pdf"],
+      neofetch:["eren@keles","----------","host     erenkeles.com","stack    HTML, CSS, JavaScript","deps     0","fonts    self-hosted","theme    terminal, amber","status   online"],
       cv:"cv.pdf: coming soon",
       sudo:"sudo: permission denied. Try `contact` instead.",
       sort:"shuffling...",
@@ -358,38 +416,43 @@ var T = {
     ui: {
       skip:"İçeriğe geç",
       nav_about:"hakkımda", nav_skills:"yetenekler", nav_projects:"projeler", nav_education:"eğitim", nav_contact:"iletişim",
-      lede:"İstanbul'da bilgisayar programcılığı öğrencisiyim. Web sayfalarından oyunlara ve algoritmalara kadar kod yazmayı seviyorum.",
-      btn_projects:"Projelere bak", cv_btn:"CV indir", cv_soon:"CV yakında",
+      lede:"İstanbul'da bilgisayar programcılığı öğrencisiyim. Yazılıma merak duyuyor; web arayüzleri, oyunlar ve algoritmalarla ilgileniyorum.",
+      btn_projects:"Projeleri görüntüle", cv_btn:"CV indir", cv_soon:"CV yakında",
       viz_comps:"karşılaştırma", viz_shuffle:"karıştır",
       about_h:"Hakkımda",
-      about_p1:"İstanbul'da Acıbadem Üniversitesi Bilgisayar Programcılığı ikinci sınıf öğrencisiyim, 2027'de mezun olacağım.",
-      about_p2:"Kod yazmayı seviyorum. Bir web arayüzü, bir oyun ya da bir algoritma olsun fark etmez.",
-      about_p3:"Kariyerimin başındayım ve yaparak öğreniyorum. Projelerim bu sitede toplanacak.",
-      skills_h:"Yetenekler", skills_class:"Derste gördüklerim", skills_enjoy:"Sevdiklerim",
+      about_p1:"İstanbul'da Acıbadem Üniversitesi Bilgisayar Programcılığı bölümünde ikinci sınıf öğrencisiyim, 2027'de mezun olacağım.",
+      about_p2:"Yazılımın nasıl çalıştığını merak ediyorum; web arayüzleri, oyunlar ve algoritmalarla ilgileniyorum.",
+      about_p3:"Kariyerimin başındayım ve yaparak öğreniyorum. Projelerim tamamlandıkça buraya eklenecek.",
+      f_loc:"konum", f_loc_v:"İstanbul, Türkiye", f_uni:"üniversite", f_uni_v:"Acıbadem Üniversitesi", f_year:"sınıf", f_year_v:"2. sınıf", f_grad:"mezuniyet", f_grad_v:"2027", f_focus:"odak", f_focus_v:"Web, oyun, algoritma",
+      skills_h:"Yetenekler", skills_class:"Bildiğim diller", skills_enjoy:"İlgi alanlarım",
       c1:"Web arayüzleri", c2:"Oyun geliştirme", c3:"Algoritmalar ve veri yapıları",
       projects_h:"Projeler",
-      p1_s:"yayında", p1_d:"Şu an baktığın site. Terminal temalı, iki dilli, canlı bir sıralama görselleştiricisi var. Framework yok.",
+      p1_s:"yayında", p1_d:"Şu an görüntülediğiniz site. Terminal temalı, iki dilli ve canlı bir sıralama görselleştiricisi içeriyor. Framework kullanılmadan geliştirildi.",
       p_empty:"Yakında",
       edu_h:"Eğitim", edu_school:"Acıbadem Üniversitesi", edu_prog:"Bilgisayar Programcılığı, 2. sınıf",
       edu_meta:"İstanbul, tahmini mezuniyet 2027",
-      term_h:"Terminal", term_hint:"bir komut yaz ya da dokun",
-      contact_h:"İletişim", contact_p:"Soru, fikir ya da sadece merhaba demek için.", li_label:"Profili aç",
-      foot_loc:"İstanbul, Türkiye"
+      term_h:"Terminal", term_hint:"bir komut yazın ya da dokunun",
+      contact_h:"İletişim", contact_big:"Birlikte bir şey inşa edelim", contact_p:"Soru, fikir ve iş birliği için açığım. Mesaj bırakabilir ya da doğrudan ulaşabilirsiniz.", li_label:"Profili aç",
+      lbl_name:"ad", lbl_email:"e-posta", lbl_msg:"mesaj", ph_name:"Adınız", ph_msg:"Neyi konuşmak istersiniz?",
+      send_btn:"Mesaj gönder", send_note:"E-posta uygulamanızda bir taslak açar.", send_open:"E-posta uygulamanız açılıyor...",
+      err_name:"Lütfen adınızı girin.", err_email:"Lütfen geçerli bir e-posta adresi girin.", err_msg:"Lütfen bir mesaj yazın.",
+      mail_subject:"{n} adlı kişiden mesaj"
     },
     term: {
-      help:["Komutlar:","  whoami       ben kimim","  about        kısa tanıtım","  skills       bildiklerim","  education    okul","  projects     yaptıklarım","  contact      linkler ve e-posta","  cv           özgeçmiş durumu","  ls           dosyaları listele","  sort         çubukları karıştır","  lang en|tr   dili değiştir","  clear        ekranı temizle"],
+      help:["Komutlar:","  whoami       ben kimim","  about        kısa tanıtım","  skills       diller ve ilgi alanları","  education    üniversite","  projects     şimdiye kadarki işler","  contact      linkler ve e-posta","  cv           özgeçmiş durumu","  ls           dosyaları listele","  neofetch     site ayrıntıları","  sort         çubukları karıştır","  lang en|tr   dili değiştir","  clear        ekranı temizle"],
       whoami:["Eren Keleş","Bilgisayar programcılığı öğrencisi, İstanbul"],
-      about:["İstanbul'da Acıbadem Üniversitesi Bilgisayar Programcılığı ikinci sınıf öğrencisiyim.","2027'de mezun olacağım. Kod yazmayı seviyorum: web arayüzleri, oyunlar ve algoritmalar."],
-      skills:["derste gördüklerim","  Python, C, C#, Java, HTML, SQL","sevdiklerim","  web arayüzleri, oyun geliştirme, algoritmalar"],
+      about:["İstanbul'da Acıbadem Üniversitesi Bilgisayar Programcılığı bölümünde ikinci sınıf öğrencisiyim.","2027'de mezun olacağım. Yazılıma merak duyuyor; web arayüzleri, oyunlar ve algoritmalarla ilgileniyorum."],
+      skills:["diller","  Python, C, C#, Java, HTML, SQL","ilgi alanları","  web arayüzleri, oyun geliştirme, algoritmalar"],
       education:["Acıbadem Üniversitesi","  Bilgisayar Programcılığı, 2. sınıf","  2025-2027, İstanbul"],
       projects:["[yayında]  this-portfolio","[yakında]  project_02","[yakında]  project_03"],
       ls:["about.md  skills.json  projects/  education.log  contact.txt  cv.pdf"],
+      neofetch:["eren@keles","----------","host     erenkeles.com","stack    HTML, CSS, JavaScript","deps     0","fonts    kendi sunucusunda","theme    terminal, amber","status   çevrimiçi"],
       cv:"cv.pdf: yakında",
-      sudo:"sudo: izin reddedildi. Onun yerine `contact` dene.",
+      sudo:"sudo: izin reddedildi. Bunun yerine `contact` deneyin.",
       sort:"karıştırılıyor...",
       langset:"dil Türkçe olarak ayarlandı", langusage:"kullanım: lang en | lang tr",
-      nf:"komut bulunamadı: ", nfhint:"Komutlar için `help` yaz.",
-      welcome:"`help` yaz ya da aşağıdan bir komuta dokun."
+      nf:"komut bulunamadı: ", nfhint:"Komutlar için `help` yazın.",
+      welcome:"`help` yazın ya da aşağıdan bir komuta dokunun."
     }
   }
 };
@@ -403,6 +466,9 @@ function setLang(l){
   document.documentElement.lang = l;
   var nodes = document.querySelectorAll("[data-i18n]");
   for(var i=0;i<nodes.length;i++){ nodes[i].textContent = T[l].ui[nodes[i].getAttribute("data-i18n")]; }
+  var phs = document.querySelectorAll("[data-ph]");
+  for(var p=0;p<phs.length;p++){ phs[p].setAttribute("placeholder", T[l].ui[phs[p].getAttribute("data-ph")]); }
+  drawErrors();
   var bs = document.querySelectorAll(".lang button");
   for(var j=0;j<bs.length;j++){ bs[j].setAttribute("aria-pressed", String(bs[j].getAttribute("data-lang")===l)); }
   renderCV(); renderContact(); renderTerm(true); vizLabels(true);
@@ -455,7 +521,7 @@ function renderContact(){
    so lines already printed switch language too. Commands themselves stay in English. */
 var out = $("termOut"), form = $("termForm"), input = $("cmd");
 var hist = [], hi = 0, entries = [];
-var CMDS = ["help","whoami","about","skills","education","projects","contact","cv","ls","sort","lang","clear","cat","sudo"];
+var CMDS = ["help","whoami","about","skills","education","projects","contact","cv","ls","neofetch","sort","lang","clear","cat","sudo"];
 
 function contactLines(){
   return contactItems().map(function(it){
@@ -497,7 +563,7 @@ function add(e){
 }
 
 var ALIAS = {"about.md":"about","skills.json":"skills","education.log":"education","contact.txt":"contact","cv.pdf":"cv","projects/":"projects"};
-var STATIC = ["help","whoami","about","skills","education","projects","ls"];
+var STATIC = ["help","whoami","about","skills","education","projects","ls","neofetch"];
 
 function run(raw){
   var line = raw.trim();
@@ -660,18 +726,84 @@ window.addEventListener("resize", fit);
 if("IntersectionObserver" in window){
   new IntersectionObserver(function(es){ visible = es[0].isIntersecting; kick(); }).observe(cv);
 
-  /* highlight the current section in the top nav */
-  var links = {};
-  document.querySelectorAll(".nav a").forEach(function(a){ links[a.getAttribute("href").slice(1)] = a; });
-  var spy = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(!e.isIntersecting) return;
-      Object.keys(links).forEach(function(k){ links[k].classList.remove("on"); links[k].removeAttribute("aria-current"); });
-      var a = links[e.target.id];
-      if(a){ a.classList.add("on"); a.setAttribute("aria-current","true"); }
+}
+
+/* ---------- contact form: validates, then opens a draft in the mail app ---------- */
+var errKeys = {name:"", email:"", msg:""};
+function drawErrors(){
+  ["name","email","msg"].forEach(function(k){
+    var el = $("er_"+k); if(!el) return;
+    el.textContent = errKeys[k] ? T[lang].ui[errKeys[k]] : "";
+    $("in_"+k).setAttribute("aria-invalid", errKeys[k] ? "true" : "false");
+  });
+}
+var cf = $("contactForm");
+if(cf){
+  if(!CONFIG.email) cf.hidden = true;
+  cf.addEventListener("submit", function(e){
+    e.preventDefault();
+    var n = $("in_name").value.trim(), m = $("in_email").value.trim(), g = $("in_msg").value.trim();
+    errKeys.name = n ? "" : "err_name";
+    errKeys.email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m) ? "" : "err_email";
+    errKeys.msg = g ? "" : "err_msg";
+    drawErrors();
+    if(errKeys.name || errKeys.email || errKeys.msg){
+      var bad = errKeys.name ? "in_name" : (errKeys.email ? "in_email" : "in_msg");
+      $(bad).focus(); return;
+    }
+    var subject = T[lang].ui.mail_subject.replace("{n}", n);
+    var body = g + "\n\n" + n + " <" + m + ">";
+    $("sendNote").textContent = T[lang].ui.send_open;
+    window.location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    setTimeout(function(){ $("sendNote").textContent = T[lang].ui.send_note; }, 4000);
+  });
+  ["name","email","msg"].forEach(function(k){
+    $("in_"+k).addEventListener("input", function(){ if(errKeys[k]){ errKeys[k] = ""; drawErrors(); } });
+  });
+}
+
+/* ---------- nav highlight, progress bar, reveal, pointer light ---------- */
+var secs = [].slice.call(document.querySelectorAll("main section"));
+var navLinks = {};
+document.querySelectorAll(".nav a").forEach(function(a){ navLinks[a.getAttribute("href").slice(1)] = a; });
+var prog = $("prog"), ticking = false, curSec = "";
+function onScroll(){
+  ticking = false;
+  var y = window.pageYOffset, max = document.documentElement.scrollHeight - window.innerHeight;
+  prog.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y/max) : 0) + ")";
+  var id = "";
+  for(var i=0;i<secs.length;i++){ if(secs[i].getBoundingClientRect().top <= 140) id = secs[i].id; }
+  if(max > 0 && y >= max - 4) id = secs[secs.length-1].id;
+  if(id !== curSec){
+    curSec = id;
+    Object.keys(navLinks).forEach(function(k){ navLinks[k].classList.remove("on"); navLinks[k].removeAttribute("aria-current"); });
+    if(navLinks[id]){ navLinks[id].classList.add("on"); navLinks[id].setAttribute("aria-current","true"); }
+  }
+}
+window.addEventListener("scroll", function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+window.addEventListener("resize", onScroll);
+
+if(!reduce && "IntersectionObserver" in window){
+  document.documentElement.classList.add("js");
+  var rv = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); rv.unobserve(e.target); } });
+  }, {rootMargin:"0px 0px -8% 0px"});
+  secs.forEach(function(sc){ sc.classList.add("rv"); rv.observe(sc); });
+}
+
+var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+if(fine && !reduce){
+  var px = 0, py = 0, pend = false, root = document.documentElement;
+  window.addEventListener("pointermove", function(e){
+    px = e.clientX; py = e.clientY;
+    if(!pend){ pend = true; requestAnimationFrame(function(){ pend = false; root.style.setProperty("--mx", px + "px"); root.style.setProperty("--my", py + "px"); }); }
+  }, {passive:true});
+  document.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("pointermove", function(e){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--cx", (e.clientX - r.left) + "px"); c.style.setProperty("--cy", (e.clientY - r.top) + "px");
     });
-  }, {rootMargin:"-40% 0px -55% 0px"});
-  document.querySelectorAll("main section").forEach(function(s){ spy.observe(s); });
+  });
 }
 
 /* ---------- boot ---------- */
@@ -680,7 +812,7 @@ try{ saved = localStorage.getItem("lang") || ""; }catch(e){}
 var startLang = location.hash === "#tr" ? "tr" : (saved === "tr" ? "tr" : "en");
 entries.push({k:"msg", v:"welcome"});
 setLang(startLang);
-start(); fit(); kick();
+start(); fit(); kick(); onScroll();
 })();
 </script>
 </body>
