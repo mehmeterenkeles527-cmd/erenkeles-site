@@ -143,9 +143,12 @@ h2{font:700 clamp(1.3rem,4vw,1.8rem)/1.2 var(--display);letter-spacing:-.035em;m
 .log{margin-left:6px;padding-left:26px;border-left:1px solid var(--line)}
 .entry{position:relative}
 .entry::before{content:"";position:absolute;left:-32px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.entry+.entry{margin-top:34px}
+.entry .tags{margin-top:12px;padding-top:0}
 .entry .when{font:500 12px var(--mono);color:var(--accent)}
 .entry h3{font:700 clamp(1.05rem,3vw,1.25rem)/1.3 var(--display);letter-spacing:-.03em;margin:4px 0}
-.entry p{margin:0 0 4px;color:var(--dim);font-size:15px}
+.entry p{margin:0 0 4px;color:var(--dim);font-size:15px;max-width:68ch}
+.entry p.role{color:var(--text);font-weight:500}
 
 .term{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
 .term-head{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--dim)}
@@ -214,6 +217,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <a href="#about" data-i18n="nav_about">about</a>
       <a href="#skills" data-i18n="nav_skills">skills</a>
       <a href="#projects" data-i18n="nav_projects">projects</a>
+      <a href="#experience" data-i18n="nav_experience">experience</a>
       <a href="#education" data-i18n="nav_education">education</a>
       <a href="#contact" data-i18n="nav_contact">contact</a>
     </nav>
@@ -299,6 +303,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     </div>
   </section>
 
+  <section id="experience">
+    <div class="sh"><h2 data-i18n="exp_h">Experience</h2><span class="file">experience.log</span></div>
+    <div class="log">
+      <div class="entry">
+        <div class="when" data-i18n="exp_when">Jun 15 - Jul 27, 2026</div>
+        <h3>Ideasoft</h3>
+        <p class="role" data-i18n="exp_role">Intern, Setup unit</p>
+        <p data-i18n="exp_p1">Worked with HTML, CSS and the Ideasoft panel as part of the Setup unit.</p>
+        <p data-i18n="exp_p2">Communicated directly with customers, identified their requirements and produced visuals and designs tailored to each request.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>Ideasoft panel</span><span data-i18n="exp_tag">Customer design work</span></div>
+      </div>
+    </div>
+  </section>
+
   <section id="education">
     <div class="sh"><h2 data-i18n="edu_h">Education</h2><span class="file">education.log</span></div>
     <div class="log">
@@ -324,6 +342,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         <button type="button" data-run="help">help</button>
         <button type="button" data-run="whoami">whoami</button>
         <button type="button" data-run="skills">skills</button>
+        <button type="button" data-run="experience">experience</button>
         <button type="button" data-run="education">education</button>
         <button type="button" data-run="contact">contact</button>
         <button type="button" data-run="sudo hire eren">sudo hire eren</button>
@@ -372,7 +391,7 @@ var T = {
   en: {
     ui: {
       skip:"Skip to content",
-      nav_about:"about", nav_skills:"skills", nav_projects:"projects", nav_education:"education", nav_contact:"contact",
+      nav_about:"about", nav_skills:"skills", nav_projects:"projects", nav_experience:"experience", nav_education:"education", nav_contact:"contact",
       lede:"Computer programming student in Istanbul. I am curious about software and work on web interfaces, games and algorithms.",
       btn_projects:"View projects", cv_btn:"Download CV", cv_soon:"CV coming soon",
       viz_comps:"comparisons", viz_shuffle:"shuffle",
@@ -386,6 +405,10 @@ var T = {
       projects_h:"Projects",
       p1_s:"live", p1_d:"The site you are viewing. Terminal-themed, bilingual, with a live sorting visualizer. Built without frameworks.",
       p_empty:"Coming soon",
+      exp_h:"Experience", exp_when:"Jun 15 - Jul 27, 2026", exp_role:"Intern, Setup unit",
+      exp_p1:"Worked with HTML, CSS and the Ideasoft panel as part of the Setup unit.",
+      exp_p2:"Communicated directly with customers, identified their requirements and produced visuals and designs tailored to each request.",
+      exp_tag:"Customer design work",
       edu_h:"Education", edu_school:"Acıbadem University", edu_prog:"Computer Programming, 2nd year",
       edu_meta:"Istanbul, expected graduation 2027",
       term_h:"Terminal", term_hint:"type a command, or tap one",
@@ -396,13 +419,14 @@ var T = {
       mail_subject:"Message from {n}"
     },
     term: {
-      help:["Commands:","  whoami       who I am","  about        short introduction","  skills       languages and interests","  education    university","  projects     work so far","  contact      links and email","  cv           resume status","  ls           list files","  neofetch     site details","  sort         reshuffle the bars","  lang en|tr   switch language","  clear        clear the screen"],
+      help:["Commands:","  whoami       who I am","  about        short introduction","  skills       languages and interests","  experience   internship","  education    university","  projects     work so far","  contact      links and email","  cv           resume status","  ls           list files","  neofetch     site details","  sort         reshuffle the bars","  lang en|tr   switch language","  clear        clear the screen"],
       whoami:["Eren Keleş","Computer programming student, Istanbul"],
       about:["I am a second-year Computer Programming student at Acıbadem University in Istanbul.","I graduate in 2027. I am curious about software, and I work on web interfaces, games and algorithms."],
       skills:["languages","  Python, C, C#, Java, HTML, SQL","interests","  web interfaces, game development, algorithms"],
+      experience:["Ideasoft","  Intern, Setup unit","  Jun 15 - Jul 27, 2026","  HTML, CSS, Ideasoft panel","  Customer-facing design work"],
       education:["Acıbadem University","  Computer Programming, 2nd year","  2025-2027, Istanbul"],
       projects:["[live]  this-portfolio","[soon]  project_02","[soon]  project_03"],
-      ls:["about.md  skills.json  projects/  education.log  contact.txt  cv.pdf"],
+      ls:["about.md  skills.json  projects/  experience.log  education.log  contact.txt  cv.pdf"],
       neofetch:["eren@keles","----------","host     erenkeles.com","stack    HTML, CSS, JavaScript","deps     0","fonts    self-hosted","theme    terminal, amber","status   online"],
       cv:"cv.pdf: coming soon",
       sudo:"sudo: permission denied. Try `contact` instead.",
@@ -415,7 +439,7 @@ var T = {
   tr: {
     ui: {
       skip:"İçeriğe geç",
-      nav_about:"hakkımda", nav_skills:"yetenekler", nav_projects:"projeler", nav_education:"eğitim", nav_contact:"iletişim",
+      nav_about:"hakkımda", nav_skills:"yetenekler", nav_projects:"projeler", nav_experience:"deneyim", nav_education:"eğitim", nav_contact:"iletişim",
       lede:"İstanbul'da bilgisayar programcılığı öğrencisiyim. Yazılıma merak duyuyor; web arayüzleri, oyunlar ve algoritmalarla ilgileniyorum.",
       btn_projects:"Projeleri görüntüle", cv_btn:"CV indir", cv_soon:"CV yakında",
       viz_comps:"karşılaştırma", viz_shuffle:"karıştır",
@@ -429,6 +453,10 @@ var T = {
       projects_h:"Projeler",
       p1_s:"yayında", p1_d:"Şu an görüntülediğiniz site. Terminal temalı, iki dilli ve canlı bir sıralama görselleştiricisi içeriyor. Framework kullanılmadan geliştirildi.",
       p_empty:"Yakında",
+      exp_h:"Deneyim", exp_when:"15 Haz - 27 Tem 2026", exp_role:"Stajyer, Setup birimi",
+      exp_p1:"Setup biriminde HTML, CSS ve Ideasoft paneli ile çalıştım.",
+      exp_p2:"Müşterilerle doğrudan iletişim kurarak ihtiyaçlarını belirledim ve her talebe özel görseller ve tasarımlar hazırladım.",
+      exp_tag:"Müşteri tasarımları",
       edu_h:"Eğitim", edu_school:"Acıbadem Üniversitesi", edu_prog:"Bilgisayar Programcılığı, 2. sınıf",
       edu_meta:"İstanbul, tahmini mezuniyet 2027",
       term_h:"Terminal", term_hint:"bir komut yazın ya da dokunun",
@@ -439,13 +467,14 @@ var T = {
       mail_subject:"{n} adlı kişiden mesaj"
     },
     term: {
-      help:["Komutlar:","  whoami       ben kimim","  about        kısa tanıtım","  skills       diller ve ilgi alanları","  education    üniversite","  projects     şimdiye kadarki işler","  contact      linkler ve e-posta","  cv           özgeçmiş durumu","  ls           dosyaları listele","  neofetch     site ayrıntıları","  sort         çubukları karıştır","  lang en|tr   dili değiştir","  clear        ekranı temizle"],
+      help:["Komutlar:","  whoami       ben kimim","  about        kısa tanıtım","  skills       diller ve ilgi alanları","  experience   staj deneyimi","  education    üniversite","  projects     şimdiye kadarki işler","  contact      linkler ve e-posta","  cv           özgeçmiş durumu","  ls           dosyaları listele","  neofetch     site ayrıntıları","  sort         çubukları karıştır","  lang en|tr   dili değiştir","  clear        ekranı temizle"],
       whoami:["Eren Keleş","Bilgisayar programcılığı öğrencisi, İstanbul"],
       about:["İstanbul'da Acıbadem Üniversitesi Bilgisayar Programcılığı bölümünde ikinci sınıf öğrencisiyim.","2027'de mezun olacağım. Yazılıma merak duyuyor; web arayüzleri, oyunlar ve algoritmalarla ilgileniyorum."],
       skills:["diller","  Python, C, C#, Java, HTML, SQL","ilgi alanları","  web arayüzleri, oyun geliştirme, algoritmalar"],
+      experience:["Ideasoft","  Stajyer, Setup birimi","  15 Haz - 27 Tem 2026","  HTML, CSS, Ideasoft paneli","  Müşterilerle birebir tasarım çalışması"],
       education:["Acıbadem Üniversitesi","  Bilgisayar Programcılığı, 2. sınıf","  2025-2027, İstanbul"],
       projects:["[yayında]  this-portfolio","[yakında]  project_02","[yakında]  project_03"],
-      ls:["about.md  skills.json  projects/  education.log  contact.txt  cv.pdf"],
+      ls:["about.md  skills.json  projects/  experience.log  education.log  contact.txt  cv.pdf"],
       neofetch:["eren@keles","----------","host     erenkeles.com","stack    HTML, CSS, JavaScript","deps     0","fonts    kendi sunucusunda","theme    terminal, amber","status   çevrimiçi"],
       cv:"cv.pdf: yakında",
       sudo:"sudo: izin reddedildi. Bunun yerine `contact` deneyin.",
@@ -521,7 +550,7 @@ function renderContact(){
    so lines already printed switch language too. Commands themselves stay in English. */
 var out = $("termOut"), form = $("termForm"), input = $("cmd");
 var hist = [], hi = 0, entries = [];
-var CMDS = ["help","whoami","about","skills","education","projects","contact","cv","ls","neofetch","sort","lang","clear","cat","sudo"];
+var CMDS = ["help","whoami","about","skills","education","experience","projects","contact","cv","ls","neofetch","sort","lang","clear","cat","sudo"];
 
 function contactLines(){
   return contactItems().map(function(it){
@@ -562,8 +591,8 @@ function add(e){
   renderTerm(false);
 }
 
-var ALIAS = {"about.md":"about","skills.json":"skills","education.log":"education","contact.txt":"contact","cv.pdf":"cv","projects/":"projects"};
-var STATIC = ["help","whoami","about","skills","education","projects","ls","neofetch"];
+var ALIAS = {"about.md":"about","skills.json":"skills","experience.log":"experience","education.log":"education","contact.txt":"contact","cv.pdf":"cv","projects/":"projects"};
+var STATIC = ["help","whoami","about","skills","education","projects","ls","neofetch","experience"];
 
 function run(raw){
   var line = raw.trim();
