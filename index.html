@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eren Keleş</title>
+<title>Eren Keleş | Computer Programming Student, Istanbul</title>
 <meta name="description" content="Eren Keleş, computer programming student in Istanbul. Web interfaces, games and algorithms.">
 <link rel="canonical" href="https://erenkeles.com/">
-<meta property="og:title" content="Eren Keleş">
+<meta property="og:title" content="Eren Keleş | Computer Programming Student, Istanbul">
 <meta property="og:description" content="Computer programming student in Istanbul. Web interfaces, games and algorithms.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://erenkeles.com/">
@@ -143,6 +143,10 @@ h2{font:700 clamp(1.3rem,4vw,1.8rem)/1.2 var(--display);letter-spacing:-.035em;m
 .log{margin-left:6px;padding-left:26px;border-left:1px solid var(--line)}
 .entry{position:relative}
 .entry::before{content:"";position:absolute;left:-32px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.entry h3 a.ext{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;padding:4px 0}
+.entry h3 a.ext::after{content:"";flex:none;width:.6em;height:.6em;background:var(--dim);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l6-6M4 3h5v5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l6-6M4 3h5v5'/%3E%3C/svg%3E") center/contain no-repeat}
+.entry h3 a.ext:hover{color:var(--accent)}
+.entry h3 a.ext:hover::after{background:var(--accent)}
 .entry+.entry{margin-top:34px}
 .entry .tags{margin-top:12px;padding-top:0}
 .entry .when{font:500 12px var(--mono);color:var(--accent)}
@@ -194,6 +198,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;f
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%;border-top:1px solid var(--line);padding-top:20px}
 
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px circle at var(--mx,72%) var(--my,8%),color-mix(in srgb,var(--accent) 9%,transparent),transparent 62%),radial-gradient(circle,#ffffff0d 1px,transparent 1.5px) 0 0/28px 28px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .prog{position:fixed;top:0;left:0;z-index:30;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 .hero>*{animation:up .8s cubic-bezier(.16,1,.3,1) both}
 .hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}.hero>:nth-child(5){animation-delay:.32s}
@@ -210,7 +215,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <a class="skip" href="#about" data-i18n="skip">Skip to content</a>
 <div class="prog" id="prog" aria-hidden="true"></div>
 
-<div class="topbar">
+<header class="topbar">
   <div class="wrap">
     <a class="prompt" href="#top"><span class="u">eren</span>@keles<span class="dim">:~$</span></a>
     <nav class="nav" aria-label="Sections">
@@ -226,9 +231,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <button type="button" data-lang="tr" aria-pressed="false">TR</button>
     </div>
   </div>
-</div>
+</header>
 
-<header class="hero wrap" id="top">
+<main>
+<div class="hero wrap" id="top">
   <div class="cmd" aria-hidden="true"><span class="ps">$</span> <span class="typed">whoami</span></div>
   <h1>Eren Keleş<span class="caret" aria-hidden="true"></span></h1>
   <p class="lede" data-i18n="lede">Computer programming student in Istanbul. I am curious about software and work on web interfaces, games and algorithms.</p>
@@ -243,17 +249,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <button type="button" id="vizNext" data-i18n="viz_shuffle">shuffle</button>
     </figcaption>
   </figure>
-</header>
+</div>
 
-<main class="wrap">
+<div class="wrap">
 
   <section id="about">
     <div class="sh"><h2 data-i18n="about_h">About</h2><span class="file">about.md</span></div>
     <div class="about">
       <div class="prose">
-        <p data-i18n="about_p1">I am a second-year Computer Programming student at Acıbadem University in Istanbul, graduating in 2027.</p>
-        <p data-i18n="about_p2">I am curious about how software works, and I am interested in web interfaces, games and algorithms.</p>
-        <p data-i18n="about_p3">I am at the start of my career and I learn by building. My projects will be added here as they are completed.</p>
+        <p data-i18n="about_p1">Computer Programming student at Acıbadem University in Istanbul, in my second year and graduating in 2027.</p>
+        <p data-i18n="about_p2">Software interests me for how it works underneath, from web interfaces and games to algorithms. I am at the start of my career and I learn by building. My projects will be added here as they are completed.</p>
       </div>
       <dl class="facts">
         <div><dt data-i18n="f_loc">location</dt><dd data-i18n="f_loc_v">Istanbul, Türkiye</dd></div>
@@ -308,7 +313,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div class="log">
       <div class="entry">
         <div class="when" data-i18n="exp_when">Jun 15 - Jul 27, 2026</div>
-        <h3>Ideasoft</h3>
+        <h3><a class="ext" href="https://www.ideasoft.com.tr/" target="_blank" rel="noopener noreferrer">Ideasoft</a></h3>
         <p class="role" data-i18n="exp_role">Intern, Setup unit</p>
         <p data-i18n="exp_p1">Took part in the Setup unit's daily work with HTML, CSS and the Ideasoft panel.</p>
         <p data-i18n="exp_p2">Prepared banners, product visuals, SEO copy, SEO optimization and footer work, using Canva for visual production.</p>
@@ -334,10 +339,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div class="sh"><h2 data-i18n="term_h">Terminal</h2><span class="file" data-i18n="term_hint">type a command, or tap one</span></div>
     <div class="term">
       <div class="term-head"><i></i><i></i><i></i><span>eren@keles:~</span></div>
-      <div class="term-out" id="termOut" role="log" aria-live="polite" tabindex="0"></div>
+      <div class="term-out" id="termOut" role="log" aria-live="polite" tabindex="0" aria-label="Terminal output">JavaScript is required for the terminal.</div>
       <form class="term-in" id="termForm" autocomplete="off">
         <label for="cmd">$</label>
         <input id="cmd" name="cmd" type="text" maxlength="80" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="send" aria-label="Terminal command">
+        <button type="submit" class="sr">Run</button>
       </form>
       <div class="quick" id="quick">
         <button type="button" data-run="help">help</button>
@@ -357,7 +363,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <div>
         <h3 class="big" data-i18n="contact_big">Let's build something</h3>
         <p class="lead" data-i18n="contact_p">Open to questions, ideas and collaboration. Send a message or reach me directly.</p>
-        <div class="rows" id="rows"></div>
+        <div class="rows" id="rows"><div class="row"><span class="k">email</span><a href="mailto:eren@erenkeles.com">eren@erenkeles.com</a></div><div class="row"><span class="k">linkedin</span><a href="https://www.linkedin.com/in/mehmet-eren-kele%C5%9F-71175a410" target="_blank" rel="noopener noreferrer">View profile</a></div></div>
       </div>
       <form class="form" id="contactForm" novalidate>
         <div class="field"><label for="in_name" data-i18n="lbl_name">name</label><input id="in_name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Your name" data-ph="ph_name"><div class="err" id="er_name" aria-live="polite"></div></div>
@@ -368,6 +374,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     </div>
   </section>
 
+</div>
 </main>
 
 <footer>
@@ -397,9 +404,8 @@ var T = {
       btn_projects:"View projects", cv_btn:"Download CV", cv_soon:"CV coming soon",
       viz_comps:"comparisons", viz_shuffle:"shuffle",
       about_h:"About",
-      about_p1:"I am a second-year Computer Programming student at Acıbadem University in Istanbul, graduating in 2027.",
-      about_p2:"I am curious about how software works, and I am interested in web interfaces, games and algorithms.",
-      about_p3:"I am at the start of my career and I learn by building. My projects will be added here as they are completed.",
+      about_p1:"Computer Programming student at Acıbadem University in Istanbul, in my second year and graduating in 2027.",
+      about_p2:"Software interests me for how it works underneath, from web interfaces and games to algorithms. I am at the start of my career and I learn by building. My projects will be added here as they are completed.",
       f_loc:"location", f_loc_v:"Istanbul, Türkiye", f_uni:"university", f_uni_v:"Acıbadem University", f_year:"year", f_year_v:"2nd year", f_grad:"graduation", f_grad_v:"2027", f_focus:"focus", f_focus_v:"Web, games, algorithms",
       skills_h:"Skills", skills_class:"Languages I know", skills_enjoy:"Areas of interest",
       c1:"Web interfaces", c2:"Game development", c3:"Algorithms and data structures",
@@ -445,9 +451,8 @@ var T = {
       btn_projects:"Projeleri görüntüle", cv_btn:"CV indir", cv_soon:"CV yakında",
       viz_comps:"karşılaştırma", viz_shuffle:"karıştır",
       about_h:"Hakkımda",
-      about_p1:"İstanbul'da Acıbadem Üniversitesi Bilgisayar Programcılığı bölümünde ikinci sınıf öğrencisiyim, 2027'de mezun olacağım.",
-      about_p2:"Yazılımın nasıl çalıştığını merak ediyorum; web arayüzleri, oyunlar ve algoritmalarla ilgileniyorum.",
-      about_p3:"Kariyerimin başındayım ve yaparak öğreniyorum. Projelerim tamamlandıkça buraya eklenecek.",
+      about_p1:"İstanbul'da Acıbadem Üniversitesi Bilgisayar Programcılığı bölümünde okuyorum; ikinci sınıftayım ve 2027'de mezun olacağım.",
+      about_p2:"Yazılımın nasıl çalıştığı beni ilgilendiriyor; web arayüzlerinden oyunlara ve algoritmalara uzanan bir alanda çalışıyorum. Kariyerimin başındayım ve yaparak öğreniyorum. Projelerim tamamlandıkça buraya eklenecek.",
       f_loc:"konum", f_loc_v:"İstanbul, Türkiye", f_uni:"üniversite", f_uni_v:"Acıbadem Üniversitesi", f_year:"sınıf", f_year_v:"2. sınıf", f_grad:"mezuniyet", f_grad_v:"2027", f_focus:"odak", f_focus_v:"Web, oyun, algoritma",
       skills_h:"Yetenekler", skills_class:"Bildiğim diller", skills_enjoy:"İlgi alanlarım",
       c1:"Web arayüzleri", c2:"Oyun geliştirme", c3:"Algoritmalar ve veri yapıları",
@@ -540,7 +545,7 @@ function renderContact(){
     var k = document.createElement("span"); k.className = "k"; k.textContent = it.k;
     var a = document.createElement("a");
     a.href = it.href; a.textContent = it.label || it.text;
-    if(it.k !== "email"){ a.target = "_blank"; a.rel = "noopener"; }
+    if(it.k !== "email"){ a.target = "_blank"; a.rel = "noopener noreferrer"; }
     row.appendChild(k); row.appendChild(a);
     box.appendChild(row);
   });
@@ -605,7 +610,7 @@ function run(raw){
   var cmd = first.toLowerCase();
   var args = parts.slice(1);
   if(cmd === "cat" && args[0]) cmd = args[0].toLowerCase();
-  if(ALIAS[cmd]) cmd = ALIAS[cmd];
+  if(Object.prototype.hasOwnProperty.call(ALIAS, cmd)) cmd = ALIAS[cmd];
   if(cmd === "clear"){ entries = []; renderTerm(false); return; }
   if(cmd === "lang"){
     var l = (args[0] || "").toLowerCase();
@@ -781,6 +786,8 @@ if(cf){
       var bad = errKeys.name ? "in_name" : (errKeys.email ? "in_email" : "in_msg");
       $(bad).focus(); return;
     }
+    n = n.replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
+    m = m.replace(/[\u0000-\u001f\u007f\s]+/g, "");
     var subject = T[lang].ui.mail_subject.replace("{n}", n);
     var body = g + "\n\n" + n + " <" + m + ">";
     $("sendNote").textContent = T[lang].ui.send_open;
