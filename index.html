@@ -292,14 +292,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div class="sh"><h2 data-i18n="projects_h">Projects</h2><span class="file">projects/</span></div>
     <div class="cards">
       <article class="card">
+        <span class="pill" data-i18n="p2_s">live</span>
+        <h3><a class="ext" href="https://hitoneblendz.com/" target="_blank" rel="noopener noreferrer">hit-one</a></h3>
+        <p data-i18n="p2_d">Full-stack booking platform for a barbershop, written in vanilla JavaScript on Cloudflare Workers with a D1 (SQLite) database and no framework. The REST API prevents double bookings, supports configurable 30 or 60 minute slots, and handles payments, partial payments and customer debt with atomic writes so concurrent requests cannot corrupt a balance. Cron triggers send a daily summary and purge records past their retention period. Security was reviewed against the OWASP Top 10: HttpOnly SameSite cookies, login and booking rate limits, CSP and HSTS headers, output sanitization and CSV formula-injection protection. The mobile admin panel covers calendar, time blocking and revenue reports.</p>
+        <div class="tags"><span>Cloudflare Workers</span><span>D1 (SQLite)</span><span>Vanilla JS</span><span>REST API</span><span>Cron Triggers</span></div>
+      </article>
+      <article class="card">
         <span class="pill" data-i18n="p1_s">live</span>
         <h3>this-portfolio</h3>
         <p data-i18n="p1_d">The site you are viewing. Terminal-themed, bilingual, with a live sorting visualizer. Built without frameworks.</p>
         <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-      </article>
-      <article class="card empty">
-        <h3>project_02</h3>
-        <p data-i18n="p_empty">Coming soon</p>
       </article>
       <article class="card empty">
         <h3>project_03</h3>
@@ -411,6 +413,7 @@ var T = {
       c1:"Web interfaces", c2:"Game development", c3:"Algorithms and data structures",
       projects_h:"Projects",
       p1_s:"live", p1_d:"The site you are viewing. Terminal-themed, bilingual, with a live sorting visualizer. Built without frameworks.",
+      p2_s:"live", p2_d:"Full-stack booking platform for a barbershop, written in vanilla JavaScript on Cloudflare Workers with a D1 (SQLite) database and no framework. The REST API prevents double bookings, supports configurable 30 or 60 minute slots, and handles payments, partial payments and customer debt with atomic writes so concurrent requests cannot corrupt a balance. Cron triggers send a daily summary and purge records past their retention period. Security was reviewed against the OWASP Top 10: HttpOnly SameSite cookies, login and booking rate limits, CSP and HSTS headers, output sanitization and CSV formula-injection protection. The mobile admin panel covers calendar, time blocking and revenue reports.",
       p_empty:"Coming soon",
       exp_h:"Experience", exp_when:"Jun 15 - Jul 27, 2026", exp_role:"Intern, Setup unit",
       exp_p1:"Took part in the Setup unit's daily work with HTML, CSS and the Ideasoft panel.",
@@ -432,7 +435,7 @@ var T = {
       skills:["languages","  Python, C, C#, Java, HTML, SQL","interests","  web interfaces, game development, algorithms"],
       experience:["Ideasoft","  Intern, Setup unit","  Jun 15 - Jul 27, 2026","  HTML, CSS, Ideasoft panel, Canva","  banners, product visuals, SEO, footer","  one-on-one customer work"],
       education:["Acıbadem University","  Computer Programming, 2nd year","  2025-2027, Istanbul"],
-      projects:["[live]  this-portfolio","[soon]  project_02","[soon]  project_03"],
+      projects:["[live]  hit-one","[live]  this-portfolio","[soon]  project_03"],
       ls:["about.md  skills.json  projects/  experience.log  education.log  contact.txt  cv.pdf"],
       neofetch:["eren@keles","----------","host     erenkeles.com","stack    HTML, CSS, JavaScript","deps     0","fonts    self-hosted","theme    terminal, amber","status   online"],
       cv:"cv.pdf: coming soon",
@@ -458,6 +461,7 @@ var T = {
       c1:"Web arayüzleri", c2:"Oyun geliştirme", c3:"Algoritmalar ve veri yapıları",
       projects_h:"Projeler",
       p1_s:"yayında", p1_d:"Şu an görüntülediğiniz site. Terminal temalı, iki dilli ve canlı bir sıralama görselleştiricisi içeriyor. Framework kullanılmadan geliştirildi.",
+      p2_s:"yayında", p2_d:"Bir berber dükkânı için framework kullanmadan, Cloudflare Workers üzerinde saf JavaScript ve D1 (SQLite) veritabanıyla geliştirdiğim full-stack randevu platformu. REST API çifte randevuyu engeller, 30 veya 60 dakikalık yapılandırılabilir slotları destekler; ödeme, kısmi ödeme ve müşteri borcunu atomik yazımlarla işler, böylece eşzamanlı isteklerde bakiye bozulmaz. Cron tetikleyicileri günlük özet gönderir ve saklama süresi dolan kayıtları siler. Güvenlik OWASP Top 10'a göre gözden geçirildi: HttpOnly ve SameSite çerezler, giriş ve randevu hız sınırları, CSP ve HSTS başlıkları, çıktı temizleme ve CSV formül enjeksiyonu koruması. Mobil yönetim paneli takvim, saat kapatma ve kasa raporlarını kapsar.",
       p_empty:"Yakında",
       exp_h:"Deneyim", exp_when:"15 Haz - 27 Tem 2026", exp_role:"Stajyer, Setup birimi",
       exp_p1:"Setup biriminin günlük işlerinde HTML, CSS ve Ideasoft paneli ile görev aldım.",
@@ -479,7 +483,7 @@ var T = {
       skills:["diller","  Python, C, C#, Java, HTML, SQL","ilgi alanları","  web arayüzleri, oyun geliştirme, algoritmalar"],
       experience:["Ideasoft","  Stajyer, Setup birimi","  15 Haz - 27 Tem 2026","  HTML, CSS, Ideasoft paneli, Canva","  banner, ürün görseli, SEO, footer","  müşterilerle birebir çalışma"],
       education:["Acıbadem Üniversitesi","  Bilgisayar Programcılığı, 2. sınıf","  2025-2027, İstanbul"],
-      projects:["[yayında]  this-portfolio","[yakında]  project_02","[yakında]  project_03"],
+      projects:["[yayında]  hit-one","[yayında]  this-portfolio","[yakında]  project_03"],
       ls:["about.md  skills.json  projects/  experience.log  education.log  contact.txt  cv.pdf"],
       neofetch:["eren@keles","----------","host     erenkeles.com","stack    HTML, CSS, JavaScript","deps     0","fonts    kendi sunucusunda","theme    terminal, amber","status   çevrimiçi"],
       cv:"cv.pdf: yakında",
